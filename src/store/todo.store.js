@@ -11,6 +11,8 @@ const state = {
     new Todo("Piedra del alma"),
     new Todo("Piedra del infinito"),
     new Todo("Piedra del tiempo"),
+    new Todo("Piedra del espacio"),
+    new Todo("Piedra del poder"),
   ],
   filter: Filters.All,
 };
@@ -34,7 +36,6 @@ const getTodos = (filter = Filters.All) => {
       return state.todos.filter((todo) => !todo.done);
     default:
       throw new Error(`Option ${filter} not valid`);
-      
   }
 };
 
@@ -53,7 +54,12 @@ const addTodo = (description) => {
  * @param {String} todoId
  */
 const toggleTodo = (todoId) => {
-  throw new Error("Not implemented");
+  states.todos = states.todos.map((todo) => {
+    if (todo.id === todoId) {
+      todo.done = !todo.done;
+    }
+    return todo;
+  });
 };
 
 /**
@@ -61,16 +67,16 @@ const toggleTodo = (todoId) => {
  * @param {String} todoId
  */
 const deleteTodo = (todoId) => {
-  state.todos = state.todos.filter(todo => todo.id !== todoId);
+  state.todos = state.todos.filter((todo) => todo.id !== todoId);
 };
 
 const deleteCompleted = () => {
-  state.todos = state.todos.filter(todo => !todo.done);
+  state.todos = state.todos.filter((todo) => !todo.done);
 };
 
 /**
- * 
- * @param {Filters} newFiler 
+ *
+ * @param {Filters} newFilter
  */
 const setFilter = (newFilter = Filters.All) => {
   state.filter = newFilter;
