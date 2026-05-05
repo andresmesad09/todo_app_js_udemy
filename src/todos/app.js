@@ -39,13 +39,21 @@ export const App = (elementId) => {
     todoStore.addTodo(event.target.value);
     displayTodos();
     // limpiar texto
-    event.target.value = '';
+    event.target.value = "";
   });
 
   //toggle todo
-  todoListUL.addEventListener('click', (event) => {
-    const element = event.target.closest('[data-id]');
-    todoStore.toggleTodo(element.getAttribute('data-id'));
+  todoListUL.addEventListener("click", (event) => {
+    const element = event.target.closest("[data-id]");
+    todoStore.toggleTodo(element.getAttribute("data-id"));
     displayTodos();
-  })
+  });
+
+  todoListUL.addEventListener("click", (event) => {
+    const element = event.target.closest("[data-id]");
+    const isDestroyElement = event.target.className === 'destroy';
+    if (!element || !isDestroyElement) return;
+    todoStore.deleteTodo(element.getAttribute("data-id"));
+    displayTodos();
+  });
 };
