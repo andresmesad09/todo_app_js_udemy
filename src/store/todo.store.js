@@ -54,7 +54,7 @@ const addTodo = (description) => {
  * @param {String} todoId
  */
 const toggleTodo = (todoId) => {
-  states.todos = states.todos.map((todo) => {
+  state.todos = state.todos.map((todo) => {
     if (todo.id === todoId) {
       todo.done = !todo.done;
     }
