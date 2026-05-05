@@ -3,8 +3,9 @@ import html from "./app.html?raw";
 import { renderTodos } from "./use-cases/render-todos";
 
 const ElementIds = {
-  TodoList: '.todo-list',
-}
+  TodoList: ".todo-list",
+  NewTodoInput: "#new-todo-input",
+};
 
 /**
  *
@@ -14,12 +15,29 @@ export const App = (elementId) => {
   const displayTodos = () => {
     const todos = todoStore.getTodos(todoStore.getCurrentFilter());
     renderTodos(ElementIds.TodoList, todos);
-  }
+  };
 
+  // funcion de inicializacion
   (() => {
     const app = document.createElement("div");
     app.innerHTML = html;
     document.querySelector(elementId).append(app);
     displayTodos();
   })();
+
+  // referencias html
+  const newDescriptionInput = document.querySelector(ElementIds.NewTodoInput);
+
+  //Listener
+  newDescriptionInput.addEventListener("keyup", (event) => {
+    //13 es enter
+    if (event.keyCode != 13) return;
+    if (event.target.value.trim().lenght === 0) return;
+
+    //insert al store
+    todoStore.addTodo(event.target.value);
+    displayTodos();
+    // limpiar texto
+    event.target.value = '';
+  });
 };
