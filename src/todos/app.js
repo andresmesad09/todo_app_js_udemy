@@ -27,6 +27,7 @@ export const App = (elementId) => {
 
   // referencias html
   const newDescriptionInput = document.querySelector(ElementIds.NewTodoInput);
+  const todoListUL = document.querySelector(ElementIds.TodoList);
 
   //Listener
   newDescriptionInput.addEventListener("keyup", (event) => {
@@ -40,4 +41,10 @@ export const App = (elementId) => {
     // limpiar texto
     event.target.value = '';
   });
+
+  todoListUL.addEventListener('click', (event) => {
+    const element = event.target.closest('[data-id]');
+    todoStore.toggleTodo(element.getAttribute('data-id'));
+    displayTodos();
+  })
 };
