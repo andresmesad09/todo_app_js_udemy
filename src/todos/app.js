@@ -42,6 +42,7 @@ export const App = (elementId) => {
     event.target.value = '';
   });
 
+  //toggle todo
   todoListUL.addEventListener('click', (event) => {
     const element = event.target.closest('[data-id]');
     todoStore.toggleTodo(element.getAttribute('data-id'));
