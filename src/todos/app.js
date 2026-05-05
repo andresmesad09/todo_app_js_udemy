@@ -1,12 +1,14 @@
-import todoStore, {Filters} from "../store/todo.store";
+import todoStore, { Filters } from "../store/todo.store";
 import html from "./app.html?raw";
+import { renderPending } from "./use-cases";
 import { renderTodos } from "./use-cases/render-todos";
 
 const ElementIds = {
   TodoList: ".todo-list",
   NewTodoInput: "#new-todo-input",
   ClearCompleted: ".clear-completed",
-  TodoFilters: '.filtro',
+  TodoFilters: ".filtro",
+  PendingCountLabel: "#pending-count",
 };
 
 /**
@@ -14,9 +16,14 @@ const ElementIds = {
  * @param {String} elementId
  */
 export const App = (elementId) => {
+  const updatePendingCount = () => {
+    renderPending(ElementIds.PendingCountLabel);
+  };
+
   const displayTodos = () => {
     const todos = todoStore.getTodos(todoStore.getCurrentFilter());
     renderTodos(ElementIds.TodoList, todos);
+    updatePendingCount();
   };
 
   // funcion de inicializacion
@@ -30,7 +37,9 @@ export const App = (elementId) => {
   // referencias html
   const newDescriptionInput = document.querySelector(ElementIds.NewTodoInput);
   const todoListUL = document.querySelector(ElementIds.TodoList);
-  const clearCompletedButton = document.querySelector(ElementIds.ClearCompleted);
+  const clearCompletedButton = document.querySelector(
+    ElementIds.ClearCompleted,
+  );
   const filtersLIs = document.querySelectorAll(ElementIds.TodoFilters);
 
   //Listener
@@ -55,38 +64,37 @@ export const App = (elementId) => {
 
   todoListUL.addEventListener("click", (event) => {
     const element = event.target.closest("[data-id]");
-    const isDestroyElement = event.target.className === 'destroy';
+    const isDestroyElement = event.target.className === "destroy";
     if (!element || !isDestroyElement) return;
     todoStore.deleteTodo(element.getAttribute("data-id"));
     displayTodos();
   });
 
-  clearCompletedButton.addEventListener('click', (event) => {
+  clearCompletedButton.addEventListener("click", (event) => {
     todoStore.deleteCompleted();
     displayTodos();
-  })
+  });
 
-  filtersLIs.forEach(element => {
-    element.addEventListener('click', (element) => {
+  filtersLIs.forEach((element) => {
+    element.addEventListener("click", (element) => {
       //eliminar selected de todas primero
-      filtersLIs.forEach(el => el.classList.remove('selected'));
+      filtersLIs.forEach((el) => el.classList.remove("selected"));
       //aplicar clase
-      element.target.classList.add('selected');
+      element.target.classList.add("selected");
 
       switch (element.target.text) {
-        case 'Todos':
+        case "Todos":
           todoStore.setFilter(Filters.All);
           break;
-        case 'Pendientes':
+        case "Pendientes":
           todoStore.setFilter(Filters.Pending);
           break;
-        case 'Completados':
+        case "Completados":
           todoStore.setFilter(Filters.Completed);
           break;
       }
 
       displayTodos();
-
-    })
-  })
+    });
+  });
 };
