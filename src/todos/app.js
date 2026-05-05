@@ -5,6 +5,7 @@ import { renderTodos } from "./use-cases/render-todos";
 const ElementIds = {
   TodoList: ".todo-list",
   NewTodoInput: "#new-todo-input",
+  ClearCompleted: ".clear-completed",
 };
 
 /**
@@ -28,6 +29,7 @@ export const App = (elementId) => {
   // referencias html
   const newDescriptionInput = document.querySelector(ElementIds.NewTodoInput);
   const todoListUL = document.querySelector(ElementIds.TodoList);
+  const clearCompletedButton = document.querySelector(ElementIds.ClearCompleted);
 
   //Listener
   newDescriptionInput.addEventListener("keyup", (event) => {
@@ -56,4 +58,9 @@ export const App = (elementId) => {
     todoStore.deleteTodo(element.getAttribute("data-id"));
     displayTodos();
   });
+
+  clearCompletedButton.addEventListener('click', (event) => {
+    todoStore.deleteCompleted();
+    displayTodos();
+  })
 };
